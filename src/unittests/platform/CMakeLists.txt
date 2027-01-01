@@ -41,6 +41,22 @@ elseif(UNIX)
       SOURCE EiKeyStateTests.cpp
       WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/platform"
     )
+
+    # Some distributions package libeis separately from libei
+    find_package(PkgConfig REQUIRED QUIET)
+    pkg_check_modules(LIBEIS QUIET "libeis-1.0 >= ${REQUIRED_LIBEI_VERSION}")
+    if(LIBEIS_FOUND)
+      create_test(
+        NAME EiComputerEmulationTests
+        DEPENDS platform
+        LIBS base arch ${LIBEIS_LINK_LIBRARIES}
+        SOURCE EiComputerEmulationTests.cpp
+        WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/platform"
+      )
+      target_include_directories(EiComputerEmulationTests PRIVATE ${LIBEIS_INCLUDE_DIRS})
+    else()
+      message(STATUS "libeis not found, skipping EiComputerEmulationTests")
+    endif()
   endif()
 
   if (BUILD_X11_SUPPORT)
