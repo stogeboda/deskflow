@@ -42,6 +42,7 @@ using ClipboardInfo = IComputer::ClipboardInfo;
 //! Implementation of IPlatformComputer for X11
 class EiComputer : public PlatformComputer
 {
+  friend class EiComputerEmulationTests;
   friend class EiHotKeyModifierMatchingTests;
 
 public:
